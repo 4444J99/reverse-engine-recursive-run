@@ -372,6 +372,18 @@ make build
 
 CI builds these artifacts, inspects the wheel contents, smoke-tests it in a clean environment and uploads `dist/` as a CI artifact only. No release or publication has occurred.
 
+Validate a release artifact in one command — build the wheel and sdist,
+install the wheel in a clean virtual environment, import all six modules,
+and run `hotspot_merge --help`:
+
+```bash
+make validate-release
+```
+
+When a `v*` tag is pushed, `.github/workflows/release.yml` runs the same
+build, wheel-contents, and smoke checks and attaches the wheel and sdist to
+the GitHub release. No tag exists yet, so nothing has been published.
+
 ### Option 1: Run Directly
 
 ```bash

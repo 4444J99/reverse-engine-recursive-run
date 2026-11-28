@@ -12,7 +12,7 @@ metadata:
   implementation_status: ACTIVE
   tier: standard
   promotion_status: CANDIDATE
-  last_validated: "2026-02-12"
+  last_validated: "2026-11-28"
   generated: "2026-02-17"
   sprint: "SENSORIA"
   language: python
@@ -20,12 +20,23 @@ metadata:
 agents:
   - name: ci
     trigger: on_push
-    workflow: .github/workflows/ci-python.yml
+    workflow: .github/workflows/ci.yml
     description: "Continuous integration pipeline"
 
 produces:
   - type: theory
     description: "Epistemological frameworks, recursive engines, ontological systems"
+  - type: package
+    name: reverse-engine-recursive-run
+    version: "0.1.0"
+    release_line: "v0.1.0"
+    description: "Security analysis toolkit: hotspot detection, ownership drift, vulnerability parsing, and risk consolidation"
+    artifacts:
+      - dist/*.whl
+      - dist/*.tar.gz
+    install_command: "pip install reverse-engine-recursive-run"
+    publication_target: "GitHub release assets on a version tag (see .github/workflows/release.yml)"
+    release_status: "prepared — not yet published: no v* tag exists and no release carries assets. Tag + publish is the owner's call (issue #7, plan step 5); the stale empty draft v0.0.1 (2026-04-23, zero assets) still stands and is deleted or replaced only on that call."
 
 consumes: []
 

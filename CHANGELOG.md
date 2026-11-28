@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Release preparation for #7: `seed.yaml` production contract (package
+  `reverse-engine-recursive-run` 0.1.0, wheel/sdist artifacts, GitHub release
+  target), tag-triggered `.github/workflows/release.yml`, and
+  `make validate-release` one-command artifact validation
+
 - Platinum Sprint: CI/CD workflow, standardized badge row, ADR documentation
 - Initial CHANGELOG following Keep a Changelog format
 
