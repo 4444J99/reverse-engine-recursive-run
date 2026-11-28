@@ -1,6 +1,6 @@
 # Makefile for Architecture Governance Toolkit
 
-.PHONY: help build build-analysis-image run-analysis adr-new artifacts-dir sbom hotspots ownership drift risk full-analysis clean
+.PHONY: help build build-analysis-image run-analysis adr-new artifacts-dir sbom hotspots ownership drift risk full-analysis validate-release clean
 
 ANALYSIS_IMAGE=analysis:local
 ARTIFACTS_DIR=artifacts
@@ -9,6 +9,7 @@ help:
 	@echo "Architecture Governance Toolkit - Available Commands:"
 	@echo ""
 	@echo "  make build                  - Build Python wheel and sdist package artifacts"
+	@echo "  make validate-release       - Build wheel/sdist, install the wheel in a clean venv, import all six modules, run hotspot_merge --help"
 	@echo "  make artifacts-dir          - Create artifacts directory"
 	@echo "  make build-analysis-image   - Build Docker analysis image"
 	@echo "  make run-analysis           - Run analysis in Docker"
@@ -18,6 +19,19 @@ help:
 
 build:
 	python3 -m build
+
+# One-command release-artifact validation (issue #7, plan step 3): build the
+# wheel + sdist, install the wheel in a throwaway venv, import all six
+# modules, and run hotspot_merge --help. Mirrors the wheel-contents and
+# smoke-test steps in .github/workflows/ci.yml and release.yml.
+validate-release: build
+	rm -rf .validate-venv
+	python3 -m venv .validate-venv
+	.validate-venv/bin/pip install --quiet dist/*.whl
+	.validate-venv/bin/python -c "import hotspot_merge, ownership_diff, parse_semgrep, parse_trivy, risk_update, scan_drift"
+	.validate-venv/bin/python -m hotspot_merge --help
+	rm -rf .validate-venv
+	@echo "validate-release: OK — wheel installs clean and all six modules import"
 
 artifacts-dir:
 	mkdir -p $(ARTIFACTS_DIR)/sbom $(ARTIFACTS_DIR)/timeseries
